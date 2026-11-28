@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendEase - Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h2>AttendEase</h2>
+                <p>Student Portal</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">MENU</p>
+
+                <a href="#dashboard" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#subjects" class="nav-link">
+                    <span>📚</span> My Subjects
+                </a>
+
+                <a href="#tools" class="nav-link">
+                    <span>⚙</span> Reports & Tools
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>AttendEase v1.0</p>
+                <small>Smart Attendance Tracker</small>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Manage your college attendance easily.</p>
+                </div>
+            </header>
+
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="dashboard-section">
+
+                <div class="welcome-section">
+                    <h2>Welcome back!</h2>
+                    <p>Here's an overview of your attendance.</p>
+                </div>
+
+                <div class="dashboard">
+
+                    <div class="card">
+                        <h3>Overall Attendance</h3>
+                        <h2 id="overall">0%</h2>
+                    </div>
+
+                    <div class="card">
+                        <h3>Total Lectures</h3>
+                        <h2 id="total">0</h2>
+                    </div>
+
+                    <div class="card">
+                        <h3>Classes Attended</h3>
+                        <h2 id="present">0</h2>
+                    </div>
+
+                    <div class="card">
+                        <h3>Total Subjects</h3>
+                        <h2 id="subjectCount">0</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SUBJECTS -->
+            <section id="subjects" class="subjects-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Subjects</h2>
+                        <p>Track attendance for each subject.</p>
+                    </div>
+                </div>
+
+                <div class="add-subject">
+
+                    <input
+                        type="text"
+                        id="subjectName"
+                        placeholder="Enter subject name"
+                    >
+
+                    <button onclick="addSubject()">
+                        + Add Subject
+                    </button>
+
+                </div>
+
+                <div id="subjectList"></div>
+
+            </section>
+
+
+            <!-- REPORTS AND TOOLS -->
+            <section id="tools" class="tools-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Reports & Tools</h2>
+                        <p>Manage and analyse your attendance data.</p>
+                    </div>
+                </div>
+
+                <div class="tools-grid">
+
+                    <div class="tool-card">
+                        <h3>Target Calculator</h3>
+                        <p>Calculate how many lectures you need to attend.</p>
+                        <button onclick="calculateTargetAttendance()">
+                            Calculate Target
+                        </button>
+                    </div>
+
+                    <div class="tool-card">
+                        <h3>Monthly Report</h3>
+                        <p>View your attendance summary for this month.</p>
+                        <button onclick="getMonthlyReport()">
+                            View Report
+                        </button>
+                    </div>
+
+                    <div class="tool-card">
+                        <h3>Export Attendance</h3>
+                        <p>Download your attendance records as a CSV file.</p>
+                        <button onclick="exportAttendance()">
+                            Export CSV
+                        </button>
+                    </div>
+
+                    <div class="tool-card">
+                        <h3>Backup Data</h3>
+                        <p>Download a backup of all your attendance data.</p>
+                        <button onclick="backupData()">
+                            Download Backup
+                        </button>
+                    </div>
+
+                    <div class="tool-card">
+                        <h3>Restore Data</h3>
+                        <p>Restore your attendance using a previous backup.</p>
+                        <input
+                            type="file"
+                            accept=".json"
+                            onchange="restoreData(event)"
+                        >
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+                AttendEase © 2026 | Smart Student Attendance Tracker
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
